@@ -1,0 +1,287 @@
+:root {
+    --bg-principal: #F1F8E9;
+    --verde-claro: #C8E6C9;
+    --azul-principal: #4caf99;
+    --azul: #2e7d72;
+    --azul-h3: #39998c;
+    --texto-principal: #000000;
+    --texto-secundario: #f5f5f5;
+
+    --sombra-suave: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --sombra-media: 0 6px 12px rgba(0, 0, 0, 0.2);
+    --borda-arredondada: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    scroll-behavior: smooth;
+
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--texto-principal);
+    line-height: 1.6;
+    transition: all 0.5s ease;
+}
+
+header {
+    background-color: var(--azul);
+    color: var(--texto-secundario);
+    padding: clamp(0.5rem, 2vw, 1rem) clamp(1rem, 5vw, 2rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: var(--sombra-media);
+}
+
+header p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--texto-secundario);
+    padding: .5rem;
+    border-radius: var(--borda-arredondada);
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: var(--azul-principal);
+}
+
+main {
+    position: relative;
+}
+
+section {
+
+    padding: clamp(1rem, 4vw, 3rem) clamp(2rem, 5vw, 4.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    scroll-margin-top: 92px;
+}
+
+section:nth-child(even) {
+    background-color: var(--verde-claro);
+}
+
+.section-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+#sobre {
+    padding: 6rem clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem);
+}
+
+#sobre .section-content {
+    gap: 6rem;
+}
+
+#sobre .section-content h2 {
+    font-size: 2rem;
+}
+
+#sobre .section-content p {
+    font-size: 1.5rem;
+}
+
+h2 {
+    color: var(--azul)
+}
+
+h3 {
+    color: var(--azul-h3);
+}
+
+.section-content .text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    flex: 1;
+    min-width: 300px;
+}
+
+.image-sobre {
+    /* Largura base de 400px quando há espaço, mas pode crescer e encolher conforme o container: */
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 400px;
+
+    min-width: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.image-sobre img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--borda-arredondada);
+    box-shadow: var(--sombra-media);
+    transition-property: transform;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+    object-fit: cover;
+}
+
+.section-content .text>img {
+    display: block;
+    /* Centraliza a imagem horizontalmente: */
+    margin: 1.5rem auto;
+
+    max-width: 100%;
+
+    /* Regras para tamanho responsivo: */
+    width: 80%;
+    /* Ocupa 80% do espaço do texto */
+    max-width: 500px;
+    /* Limite absoluto para não ficar gigante em monitores grandes */
+    height: auto;
+    /* Mantém a proporção da imagem */
+
+    object-fit: cover;
+    border-radius: var(--borda-arredondada);
+    box-shadow: var(--sombra-media);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.dupla {
+    display: flex;
+    /* Habilita o Flexbox */
+    gap: 1.5rem;
+    /* Adiciona espaçamento entre as imagens */
+    flex-wrap: wrap;
+    /* Permite que as imagens quebrem para a próxima linha em telas pequenas */
+    justify-content: center;
+    /* Centraliza as imagens quando elas quebram */
+    width: 100%;
+    margin: 1.5rem 0;
+}
+
+.dupla img {
+    /* Garante que as duas imagens (cada uma com 50% - 0.75rem) mais o espaço do meio (1.5rem) 
+    se somem a 100% do container, permitindo que elas fiquem perfeitamente lado a lado: */
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: calc(50% - 0.75rem);
+
+    min-width: 250px;
+    /* Em telas menores que 500px, as imagens vão para uma linha separada */
+    height: 350px;
+    /* Altura fixa para um visual de galeria mais uniforme */
+    object-fit: cover;
+    /* Recorta (se necessário) para cobrir a área sem distorcer */
+    border-radius: var(--borda-arredondada);
+    box-shadow: var(--sombra-media);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.dupla img:hover,
+.section-content img:hover {
+    transform: scale(1.02);
+    /* Adiciona um efeito hover sutil */
+}
+
+.btn {
+    padding: 0.8rem 2rem;
+    background-color: var(--azul-principal);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1rem;
+    font-size: 1rem;
+
+    transition: transform 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--azul);
+    transform: scale(1.05);
+
+    box-shadow: var(--sombra-media);
+}
+
+.formulario {
+    background-color: var(--bg-principal);
+    margin-bottom: 50px;
+    padding: 2rem;
+    border-radius: var(--borda-arredondada);
+    max-width: 800px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: var(--sombra-suave);
+    transition: transform 0.3s ease;
+}
+
+.formulario:hover {
+    transform: translateY(-5px);
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-grupo label {
+    font-weight: bold;
+    color: var(--texto-principal);
+}
+
+.form-grupo input[type="text"],
+.form-grupo select,
+.form-grupo textarea {
+    padding: 0.8rem;
+    border-radius: var(--borda-arredondada);
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    resize: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 5px rgba(76, 160, 175, 0.5);
+    outline: none;
+}
