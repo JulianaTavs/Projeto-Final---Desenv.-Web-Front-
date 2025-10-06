@@ -182,7 +182,6 @@ h3 {
 
 .dupla {
     display: flex;
-    /* Habilita o Flexbox */
     gap: 1.5rem;
     /* Adiciona espaçamento entre as imagens */
     flex-wrap: wrap;
@@ -284,4 +283,56 @@ h3 {
     border-color: var(--azul-principal);
     box-shadow: 0 0 5px rgba(76, 160, 175, 0.5);
     outline: none;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 0.25rem 2rem;
+    }
+
+    header p {
+        max-width: 50px;
+    }
+
+    .nav-links a:hover {
+        background: none;
+    }
+
+    section {
+        min-height: auto;
+        padding: 2rem 1.5rem;
+        scroll-margin-top: 58px;
+    }
+
+    #sobre {
+        padding: 4rem 1.5rem 2rem;
+        gap: 2rem;
+    }
+
+    .section-content {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .section-content .text {
+
+        width: 100%;
+        min-width: auto;
+        /* Remove a restrição fixa de 300px */
+        text-align: center;
+        align-items: center;
+    }
+
+    .section-content .text p {
+        font-size: 1rem;
+        text-align: left;
+        max-width: 80%;
+    }
+
+    .dupla img {
+        border-radius: var(--borda-arredondada);
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
 }
